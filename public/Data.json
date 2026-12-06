@@ -167,14 +167,8 @@
         },
         {
           "service": "Bantay sa Kapilya",
-          "date": "2026-05-14",
-          "day": "Thursday",
-          "time": "9:00 PM"
-        },
-        {
-          "service": "Bantay sa Kapilya",
           "date": "2026-05-26",
-          "day": "Wednesday",
+          "day": "Sunday",
           "time": "9:00 PM"
         }
       ]
