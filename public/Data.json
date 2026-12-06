@@ -578,14 +578,14 @@
         {
           "service": "worship",
           "date": "2026-05-06",
-          "day": "Wednesday",
+          "day": "Thursday",
           "time": "6:45 PM"
         },
         {
           "service": "worship",
           "date": "2026-05-09",
-          "day": "Saturday",
-          "time": "6:00 PM"
+          "day": "Sunday",
+          "time": "10:00 AM"
         },
         {
           "service": "Bantay sa Kapilya",
@@ -611,14 +611,14 @@
         {
           "service": "worship",
           "date": "2026-05-06",
-          "day": "Wednesday",
-          "time": "6:45 PM"
+          "day": "Thursday",
+          "time": "6:00 AM"
         },
         {
           "service": "worship",
           "date": "2026-05-09",
-          "day": "Saturday",
-          "time": "6:00 PM"
+          "day": "Sunday",
+          "time": "6:00 AM"
         },
         {
           "service": "Bantay sa Kapilya",
