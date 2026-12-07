@@ -216,12 +216,6 @@
       "schedules": [
         {
           "service": "worship",
-          "date": "2026-05-07",
-          "day": "Thursday",
-          "time": "6:45 PM"
-        },
-        {
-          "service": "worship",
           "date": "2026-05-10",
           "day": "Sunday",
           "time": "10:00 AM"
