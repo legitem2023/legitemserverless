@@ -688,6 +688,20 @@
           "time": "6:00 PM"
         }
       ]
+    },
+    {
+      "name": "Abod Villaralbo",
+      "kapisanan": "Binhi",
+      "kahilingan": "true",
+      "callSign": "Rzl-15-48",
+      "function": "Associate Members (Not Approved)",
+      "gampanin": "Gate",
+      "picture": "",
+      "Petsa_ng_maging_scan": "",
+      "Pagpapatibay": "",
+      "AssociateCategory": "",
+      "AmatureCallsign": "",
+      "schedules": []
     }
   ]
 }
