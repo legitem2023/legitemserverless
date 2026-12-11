@@ -10,9 +10,24 @@ const intregoData = {
   date: "December 12, 2026",
   time: "6:00 AM",
   names: [
-    { id: 1, name: "Robert Marquez" },
-    { id: 2, name: "Ronald Pama" },
-    { id: 3, name: "Federico Hernandez" }
+    {
+      id: 1,
+      name: "Robert Marquez",
+      callSign: "Rzl-15-4",
+      role: "TL-2",
+    },
+    {
+      id: 2,
+      name: "Ronald Pama",
+      callSign: "Rzl-15-41",
+      role: "Parking",
+    },
+    {
+      id: 3,
+      name: "Federico Hernandez",
+      callSign: "Rzl-15-3",
+      role: "TL",
+    },
   ],
 };
 
@@ -21,10 +36,16 @@ export default function Intrego() {
     window.print();
   };
 
+  const scheduleDate = new Date(`${intregoData.date} 12:00:00`);
+
+  const day = scheduleDate.toLocaleDateString("fil-PH", {
+    weekday: "long",
+  });
+
   return (
     <main className="min-h-screen bg-gray-100 px-3 py-6 text-gray-900 md:px-8">
 
-      {/* PRINT BUTTON - HIDDEN WHEN PRINTING */}
+      {/* PRINT BUTTON */}
       <div className="mx-auto mb-5 flex max-w-[1100px] justify-center print:hidden">
         <button
           type="button"
@@ -55,7 +76,7 @@ export default function Intrego() {
       <section className="intrego-paper mx-auto min-h-[750px] w-full max-w-[1100px] bg-white p-5 shadow-lg md:p-8">
 
         {/* HEADER */}
-        <header className="relative flex min-h-[100px] items-center justify-center border-b border-gray-200 pb-3">
+        <header className="relative flex min-h-[85px] items-center justify-center pb-3">
 
           {/* LOGO */}
           <div className="absolute left-0 top-1">
@@ -68,7 +89,6 @@ export default function Intrego() {
 
           {/* CENTER HEADER */}
           <div className="text-center leading-tight">
-
             <h1 className="text-sm font-bold uppercase tracking-wide">
               SCAN INTERNATIONAL
             </h1>
@@ -81,76 +101,110 @@ export default function Intrego() {
               {intregoData.location}
             </p>
 
-            <p className="mt-1 text-[10px] font-medium uppercase">
+            <p className="mt-1 text-[10px] uppercase">
               {intregoData.title}
             </p>
-
           </div>
 
         </header>
 
-        {/* DATE AND TIME */}
-        <div className="mt-5 mb-3 grid grid-cols-2 items-center border border-gray-300 text-[11px] font-semibold">
+        {/* SCHEDULE TABLE */}
+        <div className="mt-3 w-full">
 
-          <div className="border-r border-gray-300 px-3 py-2">
-            PETSA: {intregoData.date}
-          </div>
-
-          <div className="px-3 py-2">
-            ORAS: {intregoData.time}
-          </div>
-
-        </div>
-
-        {/* TABLE */}
-        <div className="w-full">
-
-          <table className="w-full table-fixed border-collapse border border-gray-400 text-[11px]">
+          <table className="w-full table-fixed border-collapse border border-gray-300 text-[10px]">
 
             <colgroup>
-              <col className="w-[7%]" />
-              <col className="w-[43%]" />
-              <col className="w-[25%]" />
-              <col className="w-[25%]" />
+              <col className="w-[5%]" />
+              <col className="w-[39%]" />
+              <col className="w-[11%]" />
+              <col className="w-[17%]" />
+              <col className="w-[17%]" />
+              <col className="w-[11%]" />
             </colgroup>
 
             <thead>
-              <tr className="bg-gray-50 text-center">
 
-                <th className="border border-gray-400 px-1 py-2 font-bold">
-                  No.
+              {/* DATE / DAY / TIME */}
+              <tr className="text-left font-semibold">
+
+                <td
+                  colSpan={2}
+                  className="border border-gray-300 px-2 py-1.5"
+                >
+                  Petsa: {intregoData.date}
+                </td>
+
+                <td
+                  colSpan={2}
+                  className="border border-gray-300 px-2 py-1.5"
+                >
+                  Araw: {day}
+                </td>
+
+                <td
+                  colSpan={2}
+                  className="border border-gray-300 px-2 py-1.5"
+                >
+                  Oras: {intregoData.time}
+                </td>
+
+              </tr>
+
+              {/* COLUMN HEADERS */}
+              <tr className="bg-gray-50 text-center font-bold">
+
+                <th className="border border-gray-300 px-1 py-1.5">
+                  Blg
                 </th>
 
-                <th className="border border-gray-400 px-2 py-2 text-left font-bold">
-                  PANGALAN
+                <th className="border border-gray-300 px-2 py-1.5 text-left">
+                  Pangalan
                 </th>
 
-                <th className="border border-gray-400 px-1 py-2 font-bold">
-                  PAGTANGGAP
+                <th className="border border-gray-300 px-1 py-1.5">
+                  Call-Sign
                 </th>
 
-                <th className="border border-gray-400 px-1 py-2 font-bold">
-                  PAGTUPAD
+                <th className="border border-gray-300 px-1 py-1.5">
+                  Lagda Pagtanggap
+                </th>
+
+                <th className="border border-gray-300 px-1 py-1.5">
+                  Lagda Pagtupad
+                </th>
+
+                <th className="border border-gray-300 px-1 py-1.5">
+                  Gampanin
                 </th>
 
               </tr>
+
             </thead>
 
+            {/* TABLE BODY */}
             <tbody>
               {intregoData.names.map((person, index) => (
-                <tr key={person.id} className="h-[45px]">
+                <tr key={person.id} className="h-[38px]">
 
-                  <td className="border border-gray-400 px-1 text-center">
-                    {index + 1}.
+                  <td className="border border-gray-300 px-1 text-center">
+                    {index + 1}
                   </td>
 
-                  <td className="border border-gray-400 px-2 font-semibold">
+                  <td className="border border-gray-300 px-2">
                     {person.name}
                   </td>
 
-                  <td className="border border-gray-400"></td>
+                  <td className="border border-gray-300 px-1 text-center">
+                    {person.callSign}
+                  </td>
 
-                  <td className="border border-gray-400"></td>
+                  <td className="border border-gray-300"></td>
+
+                  <td className="border border-gray-300"></td>
+
+                  <td className="border border-gray-300 px-1 text-center">
+                    {person.role}
+                  </td>
 
                 </tr>
               ))}
@@ -162,7 +216,7 @@ export default function Intrego() {
 
       </section>
 
-      {/* PRINT CSS ONLY */}
+      {/* PRINT CSS */}
       <style jsx global>{`
         @page {
           size: A4 landscape;
@@ -170,7 +224,6 @@ export default function Intrego() {
         }
 
         @media print {
-
           html,
           body {
             width: 100% !important;
@@ -191,21 +244,17 @@ export default function Intrego() {
             visibility: visible !important;
           }
 
-          /* A4 LANDSCAPE DOCUMENT */
+          /* A4 LANDSCAPE */
           .intrego-paper {
             position: absolute !important;
             left: 0 !important;
             top: 0 !important;
-
             width: 277mm !important;
             max-width: none !important;
-
             min-height: 190mm !important;
             height: 190mm !important;
-
             margin: 0 !important;
             padding: 0 !important;
-
             background: white !important;
             box-shadow: none !important;
             overflow: hidden !important;
@@ -219,6 +268,7 @@ export default function Intrego() {
           /* TABLE */
           .intrego-paper table {
             width: 100% !important;
+            table-layout: fixed !important;
             border-collapse: collapse !important;
             page-break-inside: avoid !important;
           }
@@ -229,7 +279,7 @@ export default function Intrego() {
 
           .intrego-paper th,
           .intrego-paper td {
-            border: 1px solid #555 !important;
+            border: 1px solid #999 !important;
           }
 
           .intrego-paper td {
@@ -247,7 +297,6 @@ export default function Intrego() {
           .intrego-paper * {
             box-shadow: none !important;
           }
-
         }
       `}</style>
 
