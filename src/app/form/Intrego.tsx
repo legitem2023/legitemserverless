@@ -13,17 +13,18 @@ const intregoData = {
       id: 1,
       time: "6:00 AM",
       names: [
-        { id: 1, name: "Robert Marquez", callSign: "Rzl-15-4", role: "Security Personal" },
-        { id: 2, name: "Ronald Pama", callSign: "Rzl-15-41", role: "Security Personal" },
-        { id: 3, name: "Federico Hernandez", callSign: "Rzl-15-3", role: "Security Personal" },
+        { id: 1, name: "Robert Marquez", callSign: "Rzl-15-4", role: "Security Personel" },
+        { id: 2, name: "Ronald Pama", callSign: "Rzl-15-41", role: "Security Personel" },
+        { id: 3, name: "Federico Hernandez", callSign: "Rzl-15-3", role: "Security Personel" },
       ],
     },
     {
       id: 2,
       time: "2:00 PM",
       names: [
-        { id: 1, name: "Federico Hernandez", callSign: "Rzl-15-3", role: "Security Personal" },
-        { id: 2, name: "Robert Marquez", callSign: "Rzl-15-4", role: "Security Personal" },
+        { id: 1, name: "Robert Marquez", callSign: "Rzl-15-4", role: "Security Personel" },
+        { id: 2, name: "Ronald Pama", callSign: "Rzl-15-41", role: "Security Personel" },
+        { id: 3, name: "Federico Hernandez", callSign: "Rzl-15-3", role: "Security Personalel" },
       ],
     },
   ],
@@ -421,7 +422,7 @@ export default function Intrego() {
           }
 
           .intrego-paper {
-            position: static !important;
+            position: relative !important;
             display: block !important;
             width: 100% !important;
             max-width: none !important;
@@ -429,7 +430,7 @@ export default function Intrego() {
             min-height: 0 !important;
             height: auto !important;
             margin: 0 !important;
-            padding: 0 !important;
+            padding: 10mm !important;
             left: auto !important;
             top: auto !important;
             transform: none !important;
@@ -521,4 +522,4 @@ export default function Intrego() {
       `}</style>
     </div>
   );
-}
+                  }
