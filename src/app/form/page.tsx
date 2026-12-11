@@ -20,6 +20,7 @@ import AttendanceSheet from './AttendanceSheet';
 import ScanMasterlist from './ScanMasterlist';
 import { PrintableSuguan } from './PrintableSuguan';
 import { LSOsuguan } from './LSOsuguan';
+import Intrego from '/Intrego';
 
 import dynamic from 'next/dynamic';
 
@@ -499,6 +500,7 @@ export default function Home() {
         <TabPanel activeTab={activeTab} tabId="member-mgmt">
           <div className="flex p-5 items-center justify-center">
             <MemberManagement />
+            <Intrego/>
           </div>
         </TabPanel>
 
