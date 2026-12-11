@@ -25,7 +25,7 @@ export default function Intrego() {
     <main className="min-h-screen bg-gray-100 px-3 py-6 text-gray-900 md:px-8">
 
       {/* PRINT BUTTON - HIDDEN WHEN PRINTING */}
-      <div className="mx-auto mb-5 flex max-w-[850px] justify-center print:hidden">
+      <div className="mx-auto mb-5 flex max-w-[1100px] justify-center print:hidden">
         <button
           type="button"
           onClick={handlePrint}
@@ -52,7 +52,7 @@ export default function Intrego() {
       </div>
 
       {/* DOCUMENT */}
-      <section className="intrego-paper mx-auto min-h-[1050px] w-full max-w-[850px] bg-white p-5 shadow-lg md:p-8">
+      <section className="intrego-paper mx-auto min-h-[750px] w-full max-w-[1100px] bg-white p-5 shadow-lg md:p-8">
 
         {/* HEADER */}
         <header className="relative flex min-h-[90px] items-center justify-center border-b border-gray-200 pb-3">
@@ -84,7 +84,7 @@ export default function Intrego() {
         </header>
 
         {/* DATE AND TIME */}
-        <div className="mt-5 grid grid-cols-2 gap-2 text-xs font-semibold sm:grid-cols-2">
+        <div className="mt-5 grid grid-cols-2 gap-2 text-xs font-semibold">
 
           <div>
             PETSA: {intregoData.date}
@@ -97,9 +97,9 @@ export default function Intrego() {
         </div>
 
         {/* TABLE */}
-        <div className="mt-3 w-full overflow-x-auto">
+        <div className="mt-3 w-full">
 
-          <table className="w-full table-fixed border-collapse border border-gray-400 text-[10px]">
+          <table className="w-full table-fixed border-collapse border border-gray-400 text-[11px]">
 
             <colgroup>
               <col className="w-[7%]" />
@@ -132,7 +132,7 @@ export default function Intrego() {
 
             <tbody>
               {intregoData.names.map((person, index) => (
-                <tr key={person.id} className="h-[38px]">
+                <tr key={person.id} className="h-[45px]">
 
                   <td className="border border-gray-400 px-1 text-center">
                     {index + 1}.
@@ -159,7 +159,7 @@ export default function Intrego() {
       {/* PRINT CSS ONLY */}
       <style jsx global>{`
         @page {
-          size: A4 portrait;
+          size: A4 landscape;
           margin: 10mm;
         }
 
@@ -185,17 +185,21 @@ export default function Intrego() {
             visibility: visible !important;
           }
 
-          /* Remove screen layout */
+          /* A4 LANDSCAPE DOCUMENT */
           .intrego-paper {
             position: absolute !important;
             left: 0 !important;
             top: 0 !important;
-            width: 190mm !important;
+
+            width: 277mm !important;
             max-width: none !important;
-            min-height: 277mm !important;
-            height: 277mm !important;
+
+            min-height: 190mm !important;
+            height: 190mm !important;
+
             margin: 0 !important;
             padding: 0 !important;
+
             background: white !important;
             box-shadow: none !important;
             overflow: hidden !important;
@@ -232,7 +236,7 @@ export default function Intrego() {
             print-color-adjust: exact !important;
           }
 
-          /* No shadows */
+          /* Remove shadows */
           .intrego-paper,
           .intrego-paper * {
             box-shadow: none !important;
