@@ -499,7 +499,7 @@ export default function Home() {
         {/* Member Management Tab */}
         <TabPanel activeTab={activeTab} tabId="member-mgmt">
           <div className="flex p-5 items-center justify-center">
-            <MemberManagement />
+            
             <Intrego/>
           </div>
         </TabPanel>
