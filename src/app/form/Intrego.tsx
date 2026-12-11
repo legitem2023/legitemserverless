@@ -8,7 +8,6 @@ const intregoData = {
   title: "SUGUAN SA ENTREGO",
   date: "December 12, 2026",
 
-  // Bawat schedule ay may sariling oras at listahan
   schedules: [
     {
       id: 1,
@@ -18,19 +17,19 @@ const intregoData = {
           id: 1,
           name: "Robert Marquez",
           callSign: "Rzl-15-4",
-          role: "Convoy",
+          role: "TL-2",
         },
         {
           id: 2,
           name: "Ronald Pama",
           callSign: "Rzl-15-41",
-          role: "Convoy",
+          role: "Parking",
         },
         {
           id: 3,
           name: "Federico Hernandez",
           callSign: "Rzl-15-3",
-          role: "Convoy",
+          role: "TL",
         },
       ],
     },
@@ -42,13 +41,13 @@ const intregoData = {
           id: 1,
           name: "Federico Hernandez",
           callSign: "Rzl-15-3",
-          role: "Convoy",
+          role: "TL",
         },
         {
           id: 2,
           name: "Robert Marquez",
           callSign: "Rzl-15-4",
-          role: "Convoy",
+          role: "Parking",
         },
       ],
     },
@@ -113,7 +112,7 @@ export default function Intrego() {
             strokeLinejoin="round"
           >
             <polyline points="6 9 6 2 18 2 18 9" />
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2 2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
             <rect x="6" y="14" width="12" height="8" />
           </svg>
 
@@ -125,7 +124,7 @@ export default function Intrego() {
       {intregoData.schedules.map((schedule) => (
         <section
           key={schedule.id}
-          className="intrego-paper mx-auto mb-8 min-h-[750px] w-full max-w-[1100px] bg-white p-5 shadow-lg md:p-8"
+          className="intrego-paper mx-auto mb-8 box-border min-h-[750px] w-full max-w-[1100px] bg-white p-5 shadow-lg md:p-8"
         >
 
           {/* HEADER */}
@@ -231,7 +230,6 @@ export default function Intrego() {
                   </th>
 
                 </tr>
-
               </thead>
 
               {/* DYNAMIC TABLE BODY */}
@@ -264,7 +262,6 @@ export default function Intrego() {
               </tbody>
 
             </table>
-
           </div>
 
           {/* SIGNATURE SECTION */}
@@ -299,7 +296,6 @@ export default function Intrego() {
               ))}
 
             </div>
-
           </section>
 
         </section>
@@ -307,15 +303,21 @@ export default function Intrego() {
 
       {/* PRINT CSS */}
       <style jsx global>{`
+        /*
+          AUTO PAPER SIZE
+          Susunod sa paper size na pinili sa print dialog.
+          Fixed ang physical page margin.
+        */
         @page {
-          size: A4 landscape;
+          size: auto;
           margin: 10mm;
         }
 
         @media print {
           html,
           body {
-            width: 100% !important;
+            width: auto !important;
+            min-width: 0 !important;
             margin: 0 !important;
             padding: 0 !important;
             background: white !important;
@@ -333,32 +335,43 @@ export default function Intrego() {
             visibility: visible !important;
           }
 
-          /* A4 LANDSCAPE PAGE */
+          /* CONSISTENT DOCUMENT SPACING */
           .intrego-paper {
             position: relative !important;
-            left: auto !important;
-            top: auto !important;
-            width: 277mm !important;
+
+            width: 100% !important;
             max-width: none !important;
-            min-height: 190mm !important;
-            height: 190mm !important;
+
+            min-height: 0 !important;
+            height: auto !important;
+
+            box-sizing: border-box !important;
+
+            /* Fixed physical internal padding */
+            padding: 8mm !important;
+
             margin: 0 !important;
-            padding: 0 !important;
+
             background: white !important;
             box-shadow: none !important;
-            overflow: hidden !important;
+
+            overflow: visible !important;
+
+            /* One schedule per printed page */
             break-after: page !important;
             page-break-after: always !important;
           }
 
-          /* LAST PAGE */
+          /* LAST DOCUMENT */
           .intrego-paper:last-of-type {
             break-after: auto !important;
             page-break-after: auto !important;
           }
 
+          /* HEADER */
           .intrego-paper header {
             break-inside: avoid !important;
+            page-break-inside: avoid !important;
           }
 
           /* TABLE */
@@ -366,10 +379,14 @@ export default function Intrego() {
             width: 100% !important;
             table-layout: fixed !important;
             border-collapse: collapse !important;
-            page-break-inside: avoid !important;
+          }
+
+          .intrego-paper thead {
+            display: table-header-group !important;
           }
 
           .intrego-paper tr {
+            break-inside: avoid !important;
             page-break-inside: avoid !important;
           }
 
@@ -381,11 +398,13 @@ export default function Intrego() {
           /* SIGNATURES */
           .intrego-paper section {
             break-inside: avoid !important;
+            page-break-inside: avoid !important;
           }
 
           /* LOGO */
           .intrego-paper img {
             max-width: 120px !important;
+            height: auto !important;
             print-color-adjust: exact !important;
           }
 
@@ -393,6 +412,15 @@ export default function Intrego() {
           .intrego-paper,
           .intrego-paper * {
             box-shadow: none !important;
+          }
+
+          /* REMOVE SCREEN BACKGROUND AND OUTER SPACING */
+          main {
+            width: 100% !important;
+            min-height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: white !important;
           }
         }
       `}</style>
