@@ -8,59 +8,26 @@ const intregoData = {
   title: "SUGUAN SA ENTREGO",
   date: "December 12, 2026",
 
-  // DYNAMIC SCHEDULES
   schedules: [
     {
       id: 1,
       time: "6:00 AM",
       names: [
-        {
-          id: 1,
-          name: "Robert Marquez",
-          callSign: "Rzl-15-4",
-          role: "Security Personel",
-        },
-        {
-          id: 2,
-          name: "Ronald Pama",
-          callSign: "Rzl-15-41",
-          role: "Security Personel",
-        },
-        {
-          id: 3,
-          name: "Federico Hernandez",
-          callSign: "Security Personel",
-          role: "TL",
-        },
+        { id: 1, name: "Robert Marquez", callSign: "Rzl-15-4", role: "Security Personal" },
+        { id: 2, name: "Ronald Pama", callSign: "Rzl-15-41", role: "Security Personal" },
+        { id: 3, name: "Federico Hernandez", callSign: "Rzl-15-3", role: "Security Personal" },
       ],
     },
     {
       id: 2,
       time: "2:00 PM",
       names: [
-        {
-          id: 1,
-          name: "Federico Hernandez",
-          callSign: "Rzl-15-3",
-          role: "Security Personel",
-        },
-        {
-          id: 2,
-          name: "Ronald Pama",
-          callSign: "Rzl-15-41",
-          role: "Security Personel",
-        },
-        {
-          id: 3,
-          name: "Robert Marquez",
-          callSign: "Rzl-15-4",
-          role: "Security Personel",
-        },
+        { id: 1, name: "Federico Hernandez", callSign: "Rzl-15-3", role: "Security Personal" },
+        { id: 2, name: "Robert Marquez", callSign: "Rzl-15-4", role: "Security Personal" },
       ],
     },
   ],
 
-  // SIGNATORIES
   signatures: [
     {
       id: 1,
@@ -90,24 +57,10 @@ export default function Intrego() {
     window.print();
   };
 
-  const scheduleDate = new Date(
-    `${intregoData.date} 12:00:00`
-  );
-
-  const day = scheduleDate.toLocaleDateString("fil-PH", {
-    weekday: "long",
-  });
-
   return (
-    <main className="intrego-container min-h-screen bg-gray-100 px-3 py-6 text-gray-900 md:px-8">
-
-      {/* PRINT BUTTON */}
-      <div className="mx-auto mb-5 flex max-w-[1100px] justify-center print:hidden">
-        <button
-          type="button"
-          onClick={handlePrint}
-          className="flex items-center gap-2 rounded-lg bg-black px-6 py-2.5 text-sm font-semibold text-white shadow-md transition hover:bg-gray-800 active:scale-95"
-        >
+    <div className="intrego-wrapper">
+      <div className="print-controls">
+        <button onClick={handlePrint} className="print-button">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="18"
@@ -120,352 +73,452 @@ export default function Intrego() {
             strokeLinejoin="round"
           >
             <polyline points="6 9 6 2 18 2 18 9" />
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
             <rect x="6" y="14" width="12" height="8" />
           </svg>
-
-          Print Document
+          Print / Save PDF
         </button>
       </div>
 
-      {/* DYNAMIC DOCUMENT PAGES */}
-      {intregoData.schedules.map((schedule) => (
-        <section
-          key={schedule.id}
-          className="intrego-paper mx-auto mb-8 box-border min-h-[750px] w-full max-w-[1100px] bg-white p-5 shadow-lg md:p-8"
-        >
+      <main className="intrego-container">
+        {intregoData.schedules.map((schedule, scheduleIndex) => (
+          <section
+            key={schedule.id}
+            className={`intrego-paper ${
+              scheduleIndex === intregoData.schedules.length - 1
+                ? "last-page"
+                : ""
+            }`}
+          >
+            {/* HEADER */}
+            <header className="intrego-header">
+              <div className="intrego-logo">
+                <img src="/images.png" alt="SCAN Logo" />
+              </div>
 
-          {/* HEADER */}
-          <header className="intrego-header relative flex min-h-[85px] items-center justify-center pb-3">
+              <div className="header-content">
+                <h2>SCAN INTERNATIONAL</h2>
+                <p>{intregoData.district}</p>
+                <p>{intregoData.location}</p>
+                <h1>{intregoData.title}</h1>
+              </div>
+            </header>
 
-            {/* LOGO */}
-            <div className="intrego-logo absolute left-0 top-1">
-              <img
-                src="/images.png"
-                alt="SCAN International Logo"
-                className="w-[120px] object-contain"
-              />
+            {/* DATE AND SCHEDULE */}
+            <div className="schedule-info">
+              <div>
+                <strong>Petsa:</strong> {intregoData.date}
+              </div>
+              <div>
+                <strong>Oras:</strong> {schedule.time}
+              </div>
             </div>
 
-            {/* CENTER HEADER */}
-            <div className="text-center leading-tight">
-              <h1 className="text-sm font-bold uppercase tracking-wide">
-                SCAN INTERNATIONAL
-              </h1>
-
-              <p className="mt-1 text-xs font-bold uppercase">
-                {intregoData.district}
-              </p>
-
-              <p className="mt-1 text-[11px] uppercase">
-                {intregoData.location}
-              </p>
-
-              <p className="mt-1 text-[10px] uppercase">
-                {intregoData.title}
-              </p>
-            </div>
-
-          </header>
-
-          {/* SCHEDULE TABLE */}
-          <div className="mt-3 w-full">
-
-            <table className="w-full table-fixed border-collapse border border-gray-300 text-[10px]">
-
+            {/* PERSONNEL TABLE */}
+            <table className="intrego-table">
               <colgroup>
-                <col className="w-[5%]" />
-                <col className="w-[39%]" />
-                <col className="w-[11%]" />
-                <col className="w-[17%]" />
-                <col className="w-[17%]" />
-                <col className="w-[11%]" />
+                <col style={{ width: "5%" }} />
+                <col style={{ width: "39%" }} />
+                <col style={{ width: "11%" }} />
+                <col style={{ width: "17%" }} />
+                <col style={{ width: "17%" }} />
+                <col style={{ width: "11%" }} />
               </colgroup>
 
               <thead>
-
-                {/* DATE / DAY / TIME */}
-                <tr className="text-left font-semibold">
-
-                  <td
-                    colSpan={2}
-                    className="border border-gray-300 px-2 py-1.5"
-                  >
-                    Petsa: {intregoData.date}
-                  </td>
-
-                  <td
-                    colSpan={2}
-                    className="border border-gray-300 px-2 py-1.5"
-                  >
-                    Araw: {day}
-                  </td>
-
-                  <td
-                    colSpan={2}
-                    className="border border-gray-300 px-2 py-1.5"
-                  >
-                    Oras: {schedule.time}
-                  </td>
-
+                <tr>
+                  <th>Blg</th>
+                  <th>Pangalan</th>
+                  <th>Call-Sign</th>
+                  <th>Lagda Pagtanggap</th>
+                  <th>Lagda Pagtupad</th>
+                  <th>Gampanin</th>
                 </tr>
-
-                {/* COLUMN HEADERS */}
-                <tr className="bg-gray-50 text-center font-bold">
-
-                  <th className="border border-gray-300 px-1 py-1.5">
-                    Blg
-                  </th>
-
-                  <th className="border border-gray-300 px-2 py-1.5 text-left">
-                    Pangalan
-                  </th>
-
-                  <th className="border border-gray-300 px-1 py-1.5">
-                    Call-Sign
-                  </th>
-
-                  <th className="border border-gray-300 px-1 py-1.5">
-                    Lagda Pagtanggap
-                  </th>
-
-                  <th className="border border-gray-300 px-1 py-1.5">
-                    Lagda Pagtupad
-                  </th>
-
-                  <th className="border border-gray-300 px-1 py-1.5">
-                    Gampanin
-                  </th>
-
-                </tr>
-
               </thead>
 
-              {/* DYNAMIC TABLE BODY */}
               <tbody>
                 {schedule.names.map((person, index) => (
-                  <tr key={person.id} className="h-[38px]">
-
-                    <td className="border border-gray-300 px-1 text-center">
-                      {index + 1}
-                    </td>
-
-                    <td className="border border-gray-300 px-2">
-                      {person.name}
-                    </td>
-
-                    <td className="border border-gray-300 px-1 text-center">
-                      {person.callSign}
-                    </td>
-
-                    <td className="border border-gray-300"></td>
-
-                    <td className="border border-gray-300"></td>
-
-                    <td className="border border-gray-300 px-1 text-center">
-                      {person.role}
-                    </td>
-
+                  <tr key={person.id}>
+                    <td className="text-center">{index + 1}</td>
+                    <td>{person.name}</td>
+                    <td className="text-center">{person.callSign}</td>
+                    <td></td>
+                    <td></td>
+                    <td className="text-center">{person.role}</td>
                   </tr>
                 ))}
               </tbody>
-
             </table>
 
-          </div>
+            {/* SIGNATURES */}
+            <div className="intrego-signatures">
+              <p className="prepared-label">Naghanda:</p>
 
-          {/* SIGNATURE SECTION */}
-          <section className="intrego-signatures mt-10 w-full">
-
-            <p className="mb-5 text-[11px] font-medium">
-              Naghanda:
-            </p>
-
-            <div className="grid grid-cols-2 gap-x-10 gap-y-8 px-5">
-
-              {intregoData.signatures.map((person) => (
-                <div
-                  key={person.id}
-                  className="flex flex-col items-center text-center"
-                >
-
-                  {/* SIGNATURE SPACE */}
-                  <div className="h-10 w-full max-w-[230px]" />
-
-                  {/* NAME */}
-                  <p className="text-[10px] font-bold uppercase">
-                    {person.name}
-                  </p>
-
-                  {/* POSITION */}
-                  <p className="mt-1 text-[10px] uppercase">
-                    {person.position}
-                  </p>
-
-                </div>
-              ))}
-
+              <div className="signature-grid">
+                {intregoData.signatures.map((signatory) => (
+                  <div className="signature-item" key={signatory.id}>
+                    <div className="signature-space"></div>
+                    <div className="signature-name">
+                      {signatory.name}
+                    </div>
+                    <div className="signature-position">
+                      {signatory.position}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
-
           </section>
+        ))}
+      </main>
 
-        </section>
-      ))}
-
-      {/* PRINT STYLES */}
       <style jsx global>{`
-        /*
-          PAPER SIZE:
-          Auto = follow the paper selected in print settings.
+        * {
+          box-sizing: border-box;
+        }
 
-          PAGE MARGIN:
-          Always 10mm.
+        .intrego-wrapper {
+          width: 100%;
+          min-height: 100vh;
+          padding: 24px;
+          background: #e5e7eb;
+        }
 
-          DOCUMENT PADDING:
-          Always 8mm.
-        */
+        .print-controls {
+          width: 100%;
+          display: flex;
+          justify-content: center;
+          margin-bottom: 24px;
+        }
+
+        .print-button {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          padding: 11px 20px;
+          border: none;
+          border-radius: 7px;
+          background: #166534;
+          color: white;
+          font-size: 14px;
+          font-weight: 600;
+          cursor: pointer;
+        }
+
+        .intrego-container {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 24px;
+          width: 100%;
+          margin: 0 auto;
+        }
+
+        .intrego-paper {
+          position: relative;
+          display: block;
+          width: 297mm;
+          min-height: 210mm;
+          padding: 10mm;
+          margin: 0 auto;
+          background: white;
+          color: #111;
+          box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+          font-family: Arial, Helvetica, sans-serif;
+          font-size: 12px;
+        }
+
+        .intrego-header {
+          position: relative;
+          display: flex;
+          width: 100%;
+          min-height: 82px;
+          align-items: center;
+          justify-content: center;
+          margin: 0 0 12px;
+          padding: 0 125px 10px;
+          border-bottom: 2px solid #222;
+          text-align: center;
+        }
+
+        .intrego-logo {
+          position: absolute;
+          top: 0;
+          left: 0;
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+        }
+
+        .intrego-logo img {
+          display: block;
+          width: 105px;
+          height: auto;
+          object-fit: contain;
+        }
+
+        .header-content {
+          width: 100%;
+          text-align: center;
+          line-height: 1.25;
+        }
+
+        .header-content h2 {
+          margin: 0 0 3px;
+          font-size: 17px;
+          font-weight: 800;
+          letter-spacing: 1px;
+        }
+
+        .header-content p {
+          margin: 1px 0;
+          font-size: 11px;
+          font-weight: 600;
+        }
+
+        .header-content h1 {
+          margin: 5px 0 0;
+          font-size: 19px;
+          font-weight: 800;
+          letter-spacing: 1px;
+        }
+
+        .schedule-info {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+          margin: 0 0 10px;
+          font-size: 12px;
+        }
+
+        .intrego-table {
+          width: 100%;
+          margin: 0;
+          border-collapse: collapse;
+          table-layout: fixed;
+          font-size: 11px;
+        }
+
+        .intrego-table th,
+        .intrego-table td {
+          border: 1px solid #555;
+          padding: 6px 5px;
+          vertical-align: middle;
+          overflow-wrap: break-word;
+        }
+
+        .intrego-table th {
+          height: 38px;
+          background: #f0f0f0;
+          text-align: center;
+          font-weight: 700;
+        }
+
+        .intrego-table td {
+          height: 38px;
+        }
+
+        .text-center {
+          text-align: center;
+        }
+
+        .intrego-signatures {
+          width: 100%;
+          margin-top: 22px;
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        .prepared-label {
+          margin: 0 0 5px;
+          font-size: 12px;
+          font-weight: 700;
+        }
+
+        .signature-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          column-gap: 35px;
+          row-gap: 12px;
+          width: 100%;
+        }
+
+        .signature-item {
+          min-width: 0;
+          text-align: center;
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+
+        .signature-space {
+          height: 35px;
+          width: 100%;
+        }
+
+        .signature-name {
+          display: inline-block;
+          min-width: 65%;
+          padding: 3px 5px 2px;
+          border-bottom: 1px solid #222;
+          font-size: 11px;
+          font-weight: 700;
+        }
+
+        .signature-position {
+          margin-top: 4px;
+          font-size: 10px;
+          font-weight: 600;
+        }
 
         @page {
-          size: auto;
+          size: A4 landscape;
           margin: 10mm;
         }
 
         @media print {
           html,
           body {
+            display: block !important;
             width: auto !important;
             min-width: 0 !important;
+            height: auto !important;
             margin: 0 !important;
             padding: 0 !important;
             background: white !important;
-
-            -webkit-print-color-adjust: exact !important;
+            overflow: visible !important;
             print-color-adjust: exact !important;
+            -webkit-print-color-adjust: exact !important;
           }
 
-          /* HIDE EVERYTHING EXCEPT DOCUMENT */
-          body * {
-            visibility: hidden !important;
+          body {
+            position: static !important;
           }
 
-          .intrego-paper,
-          .intrego-paper * {
-            visibility: visible !important;
-          }
-
-          /* DOCUMENT PAGE */
-          .intrego-paper {
-            position: relative !important;
+          .intrego-wrapper {
             display: block !important;
-
             width: 100% !important;
-            max-width: none !important;
-
             min-height: 0 !important;
             height: auto !important;
-
-            box-sizing: border-box !important;
-
-            /* SAME INTERNAL PADDING */
-            padding: 8mm !important;
-
-            /* SAME PAGE START POSITION */
             margin: 0 !important;
-            left: 0 !important;
-            top: 0 !important;
-            transform: none !important;
-
+            padding: 0 !important;
             background: white !important;
-            box-shadow: none !important;
-            overflow: visible !important;
+          }
 
-            /* ONE SCHEDULE PER PAGE */
+          .print-controls {
+            display: none !important;
+          }
+
+          .intrego-container {
+            display: block !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            gap: 0 !important;
+          }
+
+          .intrego-paper {
+            position: static !important;
+            display: block !important;
+            width: 100% !important;
+            max-width: none !important;
+            min-width: 0 !important;
+            min-height: 0 !important;
+            height: auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            left: auto !important;
+            top: auto !important;
+            transform: none !important;
+            box-shadow: none !important;
+            background: white !important;
+            overflow: visible !important;
+            break-inside: avoid !important;
+            page-break-inside: avoid !important;
+          }
+
+          .intrego-paper:not(:first-child) {
+            break-before: page !important;
+            page-break-before: always !important;
+          }
+
+          .intrego-paper:not(.last-page) {
             break-after: page !important;
             page-break-after: always !important;
           }
 
-          /* LAST PAGE */
-          .intrego-paper:last-of-type {
+          .intrego-paper.last-page {
             break-after: auto !important;
             page-break-after: auto !important;
           }
 
-          /* HEADER ALIGNMENT */
-          .intrego-paper .intrego-header {
+          .intrego-header {
             position: relative !important;
             display: flex !important;
-
             width: 100% !important;
-            min-height: 85px !important;
-
+            min-height: 82px !important;
+            margin: 0 0 12px !important;
+            padding: 0 125px 10px !important;
             align-items: center !important;
             justify-content: center !important;
-
-            margin: 0 !important;
-            padding-bottom: 12px !important;
-
             break-inside: avoid !important;
             page-break-inside: avoid !important;
           }
 
-          /* LOGO POSITION */
-          .intrego-paper .intrego-logo {
+          .intrego-logo {
             position: absolute !important;
+            top: 0 !important;
             left: 0 !important;
-            top: 4px !important;
-
             margin: 0 !important;
             padding: 0 !important;
           }
 
-          .intrego-paper .intrego-logo img {
+          .intrego-logo img {
             display: block !important;
-            width: 120px !important;
-            max-width: 120px !important;
+            width: 105px !important;
+            max-width: 105px !important;
             height: auto !important;
           }
 
-          /* TABLE */
-          .intrego-paper table {
+          .schedule-info {
+            display: flex !important;
+            justify-content: space-between !important;
+            margin: 0 0 10px !important;
+            break-inside: avoid !important;
+            page-break-inside: avoid !important;
+          }
+
+          .intrego-table {
             width: 100% !important;
-            table-layout: fixed !important;
+            margin: 0 !important;
             border-collapse: collapse !important;
-            margin: 0 !important;
+            table-layout: fixed !important;
           }
 
-          .intrego-paper th,
-          .intrego-paper td {
-            border: 1px solid #999 !important;
+          .intrego-table thead {
+            display: table-header-group;
           }
 
-          .intrego-paper tr {
+          .intrego-table tr {
             break-inside: avoid !important;
             page-break-inside: avoid !important;
           }
 
-          /* SIGNATURES */
-          .intrego-paper .intrego-signatures {
+          .intrego-table th,
+          .intrego-table td {
+            border: 1px solid #555 !important;
+          }
+
+          .intrego-signatures,
+          .signature-item {
             break-inside: avoid !important;
             page-break-inside: avoid !important;
-          }
-
-          /* REMOVE SHADOWS */
-          .intrego-paper,
-          .intrego-paper * {
-            box-shadow: none !important;
-          }
-
-          /* REMOVE SCREEN LAYOUT SPACING */
-          .intrego-container {
-            width: 100% !important;
-            min-height: 0 !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            background: white !important;
           }
         }
       `}</style>
-
-    </main>
+    </div>
   );
 }
