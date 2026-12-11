@@ -101,7 +101,7 @@ export default function Intrego() {
                 <h2>SCAN INTERNATIONAL</h2>
                 <p>{intregoData.district}</p>
                 <p>{intregoData.location}</p>
-                <h1>{intregoData.title}</h1>
+                <h3>{intregoData.title}</h3>
               </div>
             </header>
 
