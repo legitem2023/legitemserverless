@@ -99,8 +99,8 @@ export default function Intrego() {
 
               <div className="header-content">
                 <h2>SCAN INTERNATIONAL</h2>
-                <p>{intregoData.district}</p>
-                <p>{intregoData.location}</p>
+                <h3>{intregoData.district}</h3>
+                <h3>{intregoData.location}</h3>
                 <h3>{intregoData.title}</h3>
               </div>
             </header>
