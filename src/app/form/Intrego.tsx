@@ -11,7 +11,7 @@ const intregoData = {
   schedules: [
     {
       id: 1,
-      time: "6:00 AM",
+      time: "8:00 AM",
       names: [
         { id: 1, name: "Robert Marquez", callSign: "Rzl-15-4", role: "Security Personel" },
         { id: 2, name: "Ronald Pama", callSign: "Rzl-15-41", role: "Security Personel" },
@@ -20,7 +20,7 @@ const intregoData = {
     },
     {
       id: 2,
-      time: "2:00 PM",
+      time: "11:00 AM",
       names: [
         { id: 1, name: "Robert Marquez", callSign: "Rzl-15-4", role: "Security Personel" },
         { id: 2, name: "Ronald Pama", callSign: "Rzl-15-41", role: "Security Personel" },
