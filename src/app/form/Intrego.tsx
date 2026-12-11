@@ -9,6 +9,7 @@ const intregoData = {
   title: "SUGUAN SA ENTREGO",
   date: "December 12, 2026",
   time: "6:00 AM",
+
   names: [
     {
       id: 1,
@@ -27,6 +28,29 @@ const intregoData = {
       name: "Federico Hernandez",
       callSign: "Rzl-15-3",
       role: "TL",
+    },
+  ],
+
+  signatures: [
+    {
+      id: 1,
+      name: "JUSTINE JACOB RODRIGUEZ",
+      position: "KALIHIM SCAN",
+    },
+    {
+      id: 2,
+      name: "FEDERICO HERNANDEZ",
+      position: "PANGULO NG SCAN",
+    },
+    {
+      id: 3,
+      name: "BONNARD JOSE",
+      position: "PD-TAGASUBAYBAY",
+    },
+    {
+      id: 4,
+      name: "RODOLFO DE GUZMAN",
+      position: "DESTINADO NG LOKAL",
     },
   ],
 };
@@ -214,6 +238,41 @@ export default function Intrego() {
 
         </div>
 
+        {/* SIGNATURE SECTION */}
+        <section className="mt-10 w-full">
+
+          <p className="mb-5 text-[11px] font-medium">
+            Naghanda:
+          </p>
+
+          <div className="grid grid-cols-2 gap-x-10 gap-y-8 px-5">
+
+            {intregoData.signatures.map((person) => (
+              <div
+                key={person.id}
+                className="flex flex-col items-center text-center"
+              >
+
+                {/* SIGNATURE SPACE */}
+                <div className="h-10 w-full max-w-[230px]" />
+
+                {/* NAME */}
+                <p className="text-[10px] font-bold uppercase">
+                  {person.name}
+                </p>
+
+                {/* POSITION */}
+                <p className="mt-1 text-[10px] uppercase">
+                  {person.position}
+                </p>
+
+              </div>
+            ))}
+
+          </div>
+
+        </section>
+
       </section>
 
       {/* PRINT CSS */}
@@ -224,6 +283,7 @@ export default function Intrego() {
         }
 
         @media print {
+
           html,
           body {
             width: 100% !important;
@@ -282,8 +342,9 @@ export default function Intrego() {
             border: 1px solid #999 !important;
           }
 
-          .intrego-paper td {
-            height: 12mm !important;
+          /* SIGNATURES */
+          .intrego-paper section {
+            break-inside: avoid;
           }
 
           /* LOGO */
