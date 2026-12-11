@@ -362,7 +362,7 @@ export default function Intrego() {
           display: inline-block;
           min-width: 65%;
           padding: 3px 5px 2px;
-          border-bottom: 1px solid #222;
+          border-bottom: 1px solid #f1f1f1;
           font-size: 11px;
           font-weight: 700;
         }
