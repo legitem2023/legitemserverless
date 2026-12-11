@@ -20,7 +20,7 @@ import AttendanceSheet from './AttendanceSheet';
 import ScanMasterlist from './ScanMasterlist';
 import { PrintableSuguan } from './PrintableSuguan';
 import { LSOsuguan } from './LSOsuguan';
-import Intrego from '/Intrego';
+import Intrego from './Intrego';
 
 import dynamic from 'next/dynamic';
 
