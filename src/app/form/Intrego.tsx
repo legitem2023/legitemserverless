@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -8,26 +7,50 @@ const intregoData = {
   district: "Distrito ng Rizal",
   title: "SUGUAN SA ENTREGO",
   date: "December 12, 2026",
-  time: "6:00 AM",
 
-  names: [
+  // Bawat schedule ay may sariling oras at listahan
+  schedules: [
     {
       id: 1,
-      name: "Robert Marquez",
-      callSign: "Rzl-15-4",
-      role: "TL-2",
+      time: "6:00 AM",
+      names: [
+        {
+          id: 1,
+          name: "Robert Marquez",
+          callSign: "Rzl-15-4",
+          role: "Convoy",
+        },
+        {
+          id: 2,
+          name: "Ronald Pama",
+          callSign: "Rzl-15-41",
+          role: "Convoy",
+        },
+        {
+          id: 3,
+          name: "Federico Hernandez",
+          callSign: "Rzl-15-3",
+          role: "Convoy",
+        },
+      ],
     },
     {
       id: 2,
-      name: "Ronald Pama",
-      callSign: "Rzl-15-41",
-      role: "Parking",
-    },
-    {
-      id: 3,
-      name: "Federico Hernandez",
-      callSign: "Rzl-15-3",
-      role: "TL",
+      time: "2:00 PM",
+      names: [
+        {
+          id: 1,
+          name: "Federico Hernandez",
+          callSign: "Rzl-15-3",
+          role: "Convoy",
+        },
+        {
+          id: 2,
+          name: "Robert Marquez",
+          callSign: "Rzl-15-4",
+          role: "Convoy",
+        },
+      ],
     },
   ],
 
@@ -60,7 +83,9 @@ export default function Intrego() {
     window.print();
   };
 
-  const scheduleDate = new Date(`${intregoData.date} 12:00:00`);
+  const scheduleDate = new Date(
+    `${intregoData.date} 12:00:00`
+  );
 
   const day = scheduleDate.toLocaleDateString("fil-PH", {
     weekday: "long",
@@ -88,7 +113,7 @@ export default function Intrego() {
             strokeLinejoin="round"
           >
             <polyline points="6 9 6 2 18 2 18 9" />
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2 2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
             <rect x="6" y="14" width="12" height="8" />
           </svg>
 
@@ -96,184 +121,189 @@ export default function Intrego() {
         </button>
       </div>
 
-      {/* DOCUMENT */}
-      <section className="intrego-paper mx-auto min-h-[750px] w-full max-w-[1100px] bg-white p-5 shadow-lg md:p-8">
+      {/* DYNAMIC SCHEDULE PAGES */}
+      {intregoData.schedules.map((schedule) => (
+        <section
+          key={schedule.id}
+          className="intrego-paper mx-auto mb-8 min-h-[750px] w-full max-w-[1100px] bg-white p-5 shadow-lg md:p-8"
+        >
 
-        {/* HEADER */}
-        <header className="relative flex min-h-[85px] items-center justify-center pb-3">
+          {/* HEADER */}
+          <header className="relative flex min-h-[85px] items-center justify-center pb-3">
 
-          {/* LOGO */}
-          <div className="absolute left-0 top-1">
-            <img
-              src="/images.png"
-              alt="SCAN International Logo"
-              className="w-[120px] object-contain"
-            />
-          </div>
+            {/* LOGO */}
+            <div className="absolute left-0 top-1">
+              <img
+                src="/images.png"
+                alt="SCAN International Logo"
+                className="w-[120px] object-contain"
+              />
+            </div>
 
-          {/* CENTER HEADER */}
-          <div className="text-center leading-tight">
-            <h1 className="text-sm font-bold uppercase tracking-wide">
-              SCAN INTERNATIONAL
-            </h1>
+            {/* CENTER HEADER */}
+            <div className="text-center leading-tight">
+              <h1 className="text-sm font-bold uppercase tracking-wide">
+                SCAN INTERNATIONAL
+              </h1>
 
-            <p className="mt-1 text-xs font-bold uppercase">
-              {intregoData.district}
-            </p>
+              <p className="mt-1 text-xs font-bold uppercase">
+                {intregoData.district}
+              </p>
 
-            <p className="mt-1 text-[11px] uppercase">
-              {intregoData.location}
-            </p>
+              <p className="mt-1 text-[11px] uppercase">
+                {intregoData.location}
+              </p>
 
-            <p className="mt-1 text-[10px] uppercase">
-              {intregoData.title}
-            </p>
-          </div>
+              <p className="mt-1 text-[10px] uppercase">
+                {intregoData.title}
+              </p>
+            </div>
 
-        </header>
+          </header>
 
-        {/* SCHEDULE TABLE */}
-        <div className="mt-3 w-full">
+          {/* SCHEDULE TABLE */}
+          <div className="mt-3 w-full">
 
-          <table className="w-full table-fixed border-collapse border border-gray-300 text-[10px]">
+            <table className="w-full table-fixed border-collapse border border-gray-300 text-[10px]">
 
-            <colgroup>
-              <col className="w-[5%]" />
-              <col className="w-[39%]" />
-              <col className="w-[11%]" />
-              <col className="w-[17%]" />
-              <col className="w-[17%]" />
-              <col className="w-[11%]" />
-            </colgroup>
+              <colgroup>
+                <col className="w-[5%]" />
+                <col className="w-[39%]" />
+                <col className="w-[11%]" />
+                <col className="w-[17%]" />
+                <col className="w-[17%]" />
+                <col className="w-[11%]" />
+              </colgroup>
 
-            <thead>
+              <thead>
 
-              {/* DATE / DAY / TIME */}
-              <tr className="text-left font-semibold">
+                {/* DATE / DAY / TIME */}
+                <tr className="text-left font-semibold">
 
-                <td
-                  colSpan={2}
-                  className="border border-gray-300 px-2 py-1.5"
-                >
-                  Petsa: {intregoData.date}
-                </td>
-
-                <td
-                  colSpan={2}
-                  className="border border-gray-300 px-2 py-1.5"
-                >
-                  Araw: {day}
-                </td>
-
-                <td
-                  colSpan={2}
-                  className="border border-gray-300 px-2 py-1.5"
-                >
-                  Oras: {intregoData.time}
-                </td>
-
-              </tr>
-
-              {/* COLUMN HEADERS */}
-              <tr className="bg-gray-50 text-center font-bold">
-
-                <th className="border border-gray-300 px-1 py-1.5">
-                  Blg
-                </th>
-
-                <th className="border border-gray-300 px-2 py-1.5 text-left">
-                  Pangalan
-                </th>
-
-                <th className="border border-gray-300 px-1 py-1.5">
-                  Call-Sign
-                </th>
-
-                <th className="border border-gray-300 px-1 py-1.5">
-                  Lagda Pagtanggap
-                </th>
-
-                <th className="border border-gray-300 px-1 py-1.5">
-                  Lagda Pagtupad
-                </th>
-
-                <th className="border border-gray-300 px-1 py-1.5">
-                  Gampanin
-                </th>
-
-              </tr>
-
-            </thead>
-
-            {/* TABLE BODY */}
-            <tbody>
-              {intregoData.names.map((person, index) => (
-                <tr key={person.id} className="h-[38px]">
-
-                  <td className="border border-gray-300 px-1 text-center">
-                    {index + 1}
+                  <td
+                    colSpan={2}
+                    className="border border-gray-300 px-2 py-1.5"
+                  >
+                    Petsa: {intregoData.date}
                   </td>
 
-                  <td className="border border-gray-300 px-2">
-                    {person.name}
+                  <td
+                    colSpan={2}
+                    className="border border-gray-300 px-2 py-1.5"
+                  >
+                    Araw: {day}
                   </td>
 
-                  <td className="border border-gray-300 px-1 text-center">
-                    {person.callSign}
-                  </td>
-
-                  <td className="border border-gray-300"></td>
-
-                  <td className="border border-gray-300"></td>
-
-                  <td className="border border-gray-300 px-1 text-center">
-                    {person.role}
+                  <td
+                    colSpan={2}
+                    className="border border-gray-300 px-2 py-1.5"
+                  >
+                    Oras: {schedule.time}
                   </td>
 
                 </tr>
-              ))}
-            </tbody>
 
-          </table>
+                {/* COLUMN HEADERS */}
+                <tr className="bg-gray-50 text-center font-bold">
 
-        </div>
+                  <th className="border border-gray-300 px-1 py-1.5">
+                    Blg
+                  </th>
 
-        {/* SIGNATURE SECTION */}
-        <section className="mt-10 w-full">
+                  <th className="border border-gray-300 px-2 py-1.5 text-left">
+                    Pangalan
+                  </th>
 
-          <p className="mb-5 text-[11px] font-medium">
-            Naghanda:
-          </p>
+                  <th className="border border-gray-300 px-1 py-1.5">
+                    Call-Sign
+                  </th>
 
-          <div className="grid grid-cols-2 gap-x-10 gap-y-8 px-5">
+                  <th className="border border-gray-300 px-1 py-1.5">
+                    Lagda Pagtanggap
+                  </th>
 
-            {intregoData.signatures.map((person) => (
-              <div
-                key={person.id}
-                className="flex flex-col items-center text-center"
-              >
+                  <th className="border border-gray-300 px-1 py-1.5">
+                    Lagda Pagtupad
+                  </th>
 
-                {/* SIGNATURE SPACE */}
-                <div className="h-10 w-full max-w-[230px]" />
+                  <th className="border border-gray-300 px-1 py-1.5">
+                    Gampanin
+                  </th>
 
-                {/* NAME */}
-                <p className="text-[10px] font-bold uppercase">
-                  {person.name}
-                </p>
+                </tr>
 
-                {/* POSITION */}
-                <p className="mt-1 text-[10px] uppercase">
-                  {person.position}
-                </p>
+              </thead>
 
-              </div>
-            ))}
+              {/* DYNAMIC TABLE BODY */}
+              <tbody>
+                {schedule.names.map((person, index) => (
+                  <tr key={person.id} className="h-[38px]">
+
+                    <td className="border border-gray-300 px-1 text-center">
+                      {index + 1}
+                    </td>
+
+                    <td className="border border-gray-300 px-2">
+                      {person.name}
+                    </td>
+
+                    <td className="border border-gray-300 px-1 text-center">
+                      {person.callSign}
+                    </td>
+
+                    <td className="border border-gray-300"></td>
+
+                    <td className="border border-gray-300"></td>
+
+                    <td className="border border-gray-300 px-1 text-center">
+                      {person.role}
+                    </td>
+
+                  </tr>
+                ))}
+              </tbody>
+
+            </table>
 
           </div>
 
-        </section>
+          {/* SIGNATURE SECTION */}
+          <section className="mt-10 w-full">
 
-      </section>
+            <p className="mb-5 text-[11px] font-medium">
+              Naghanda:
+            </p>
+
+            <div className="grid grid-cols-2 gap-x-10 gap-y-8 px-5">
+
+              {intregoData.signatures.map((person) => (
+                <div
+                  key={person.id}
+                  className="flex flex-col items-center text-center"
+                >
+
+                  {/* SIGNATURE SPACE */}
+                  <div className="h-10 w-full max-w-[230px]" />
+
+                  {/* NAME */}
+                  <p className="text-[10px] font-bold uppercase">
+                    {person.name}
+                  </p>
+
+                  {/* POSITION */}
+                  <p className="mt-1 text-[10px] uppercase">
+                    {person.position}
+                  </p>
+
+                </div>
+              ))}
+
+            </div>
+
+          </section>
+
+        </section>
+      ))}
 
       {/* PRINT CSS */}
       <style jsx global>{`
@@ -283,7 +313,6 @@ export default function Intrego() {
         }
 
         @media print {
-
           html,
           body {
             width: 100% !important;
@@ -294,7 +323,7 @@ export default function Intrego() {
             print-color-adjust: exact !important;
           }
 
-          /* HIDE EVERYTHING EXCEPT DOCUMENT */
+          /* HIDE EVERYTHING EXCEPT DOCUMENTS */
           body * {
             visibility: hidden !important;
           }
@@ -304,11 +333,11 @@ export default function Intrego() {
             visibility: visible !important;
           }
 
-          /* A4 LANDSCAPE */
+          /* A4 LANDSCAPE PAGE */
           .intrego-paper {
-            position: absolute !important;
-            left: 0 !important;
-            top: 0 !important;
+            position: relative !important;
+            left: auto !important;
+            top: auto !important;
             width: 277mm !important;
             max-width: none !important;
             min-height: 190mm !important;
@@ -318,11 +347,18 @@ export default function Intrego() {
             background: white !important;
             box-shadow: none !important;
             overflow: hidden !important;
+            break-after: page !important;
+            page-break-after: always !important;
           }
 
-          /* HEADER */
+          /* LAST PAGE */
+          .intrego-paper:last-of-type {
+            break-after: auto !important;
+            page-break-after: auto !important;
+          }
+
           .intrego-paper header {
-            break-inside: avoid;
+            break-inside: avoid !important;
           }
 
           /* TABLE */
@@ -344,7 +380,7 @@ export default function Intrego() {
 
           /* SIGNATURES */
           .intrego-paper section {
-            break-inside: avoid;
+            break-inside: avoid !important;
           }
 
           /* LOGO */
