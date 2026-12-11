@@ -55,49 +55,55 @@ export default function Intrego() {
       <section className="intrego-paper mx-auto min-h-[750px] w-full max-w-[1100px] bg-white p-5 shadow-lg md:p-8">
 
         {/* HEADER */}
-        <header className="relative flex min-h-[90px] items-center justify-center border-b border-gray-200 pb-3">
+        <header className="relative flex min-h-[100px] items-center justify-center border-b border-gray-200 pb-3">
 
           {/* LOGO */}
           <div className="absolute left-0 top-1">
             <img
               src="/images.png"
-              alt="Logo"
+              alt="SCAN International Logo"
               className="w-[120px] object-contain"
             />
           </div>
 
           {/* CENTER HEADER */}
           <div className="text-center leading-tight">
-            <h1 className="text-sm font-bold">
-              {intregoData.location}
+
+            <h1 className="text-sm font-bold uppercase tracking-wide">
+              SCAN INTERNATIONAL
             </h1>
 
-            <p className="mt-1 text-xs font-semibold">
+            <p className="mt-1 text-xs font-bold uppercase">
               {intregoData.district}
             </p>
 
-            <p className="mt-1 text-[11px]">
+            <p className="mt-1 text-[11px] uppercase">
+              {intregoData.location}
+            </p>
+
+            <p className="mt-1 text-[10px] font-medium uppercase">
               {intregoData.title}
             </p>
+
           </div>
 
         </header>
 
         {/* DATE AND TIME */}
-        <div className="mt-5 grid grid-cols-2 gap-2 text-xs font-semibold">
+        <div className="mt-5 mb-3 grid grid-cols-2 items-center border border-gray-300 text-[11px] font-semibold">
 
-          <div>
+          <div className="border-r border-gray-300 px-3 py-2">
             PETSA: {intregoData.date}
           </div>
 
-          <div className="text-right">
+          <div className="px-3 py-2">
             ORAS: {intregoData.time}
           </div>
 
         </div>
 
         {/* TABLE */}
-        <div className="mt-3 w-full">
+        <div className="w-full">
 
           <table className="w-full table-fixed border-collapse border border-gray-400 text-[11px]">
 
@@ -175,7 +181,7 @@ export default function Intrego() {
             print-color-adjust: exact !important;
           }
 
-          /* Hide everything except document */
+          /* HIDE EVERYTHING EXCEPT DOCUMENT */
           body * {
             visibility: hidden !important;
           }
@@ -205,12 +211,12 @@ export default function Intrego() {
             overflow: hidden !important;
           }
 
-          /* Header */
+          /* HEADER */
           .intrego-paper header {
             break-inside: avoid;
           }
 
-          /* Table */
+          /* TABLE */
           .intrego-paper table {
             width: 100% !important;
             border-collapse: collapse !important;
@@ -230,17 +236,18 @@ export default function Intrego() {
             height: 12mm !important;
           }
 
-          /* Logo */
+          /* LOGO */
           .intrego-paper img {
             max-width: 120px !important;
             print-color-adjust: exact !important;
           }
 
-          /* Remove shadows */
+          /* REMOVE SHADOWS */
           .intrego-paper,
           .intrego-paper * {
             box-shadow: none !important;
           }
+
         }
       `}</style>
 
